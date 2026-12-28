@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Divvy",
+    "slug": "divvy",
+    "scheme": "divvy",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.skymerlight.divvy",
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.skymerlight.divvy",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B5D51",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": { "output": "single", "favicon": "./assets/favicon.png" },
+    "plugins": [
+      "expo-router", "expo-font", "expo-asset", "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 120, "backgroundColor": "#0B5D51" }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}

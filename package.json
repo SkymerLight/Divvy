@@ -1,0 +1,20 @@
+{
+  "name": "divvy",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "app": "npm run start --workspace @divvy/mobile",
+    "backend:local": "node tools/backend-local.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:core": "vitest run packages/core",
+    "test:banco": "vitest run supabase/tests",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "vitest": "^5.1.2"
+  }
+}
