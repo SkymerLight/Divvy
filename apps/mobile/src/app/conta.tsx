@@ -11,6 +11,7 @@ const ERROS: Record<string, string> = {
   weak_password: 'Escolha uma senha mais forte, com pelo menos 8 caracteres.',
   email_not_confirmed: 'Confirme seu e-mail pelo link que enviamos antes de entrar.',
   email_address_invalid: 'Este e-mail não é válido.',
+  email_address_not_authorized: 'O servidor ainda não consegue enviar a confirmação para este e-mail. Avise quem administra o Divvy.',
   over_request_rate_limit: 'Muitas tentativas. Aguarde um pouco.',
   over_email_send_rate_limit: 'Muitas tentativas. Aguarde um pouco.',
 };
