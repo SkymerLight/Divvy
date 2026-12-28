@@ -7,7 +7,7 @@ O celular precisa de um servidor na internet. O app usa o Supabase.
    ```sh
    npx supabase login
    npx supabase link --project-ref SEU_PROJETO
-   npx supabase db push
+   npx supabase db push --remote
    ```
 3. Em Authentication, defina senha mínima de 8 caracteres e escolha como tratar a confirmação de e-mail (abaixo).
 4. Copie a URL do projeto e a chave **publishable** para `apps/mobile/.env.local`.
