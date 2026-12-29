@@ -14,3 +14,14 @@
 - O iOS não instala nada vindo do GitHub. As notas de versão podem vir de lá; o app, não.
 - Publicar uma versão exigirá aprovação manual no GitHub.
 - A chave de assinatura do Android não pode ser perdida nem ir para o repositório. Sem ela não há como atualizar um app já instalado.
+
+## Gerar o APK no Windows
+
+`npm run apk` compila, assina e confere `Instaladores/Divvy-<versão>.apk`. Precisa do
+Android Studio e do `.env.local` apontando para o Supabase. A compilação usa `C:\divvy-build`.
+
+- A pasta `chaves/` é criada na primeira vez e não vai para o GitHub. Guarde uma cópia:
+  sem ela, não dá para atualizar um Divvy já instalado.
+- Para o Android aceitar uma atualização, aumente `android.versionCode` no `app.json`.
+- `react-native-worklets` e `react-native-reanimated` ficam fixados em `overrides`:
+  versões mais novas que as do Expo quebram a compilação.

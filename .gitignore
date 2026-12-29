@@ -19,3 +19,7 @@ apps/mobile/ios/
 .DS_Store
 expo-env.d.ts
 .claude/
+chaves/
+Instaladores/
+*.apk
+*.aab
