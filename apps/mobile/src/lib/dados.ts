@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { randomUUID } from 'expo-crypto';
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import { novoId } from './id';
 import { supabase } from './supabase';
 
 export const useSalas = () => useQuery({ queryKey: ['salas'], queryFn: api.salas });
@@ -22,7 +22,7 @@ export function useAcao<V, R>(executar: (v: V) => Promise<R>, aoConcluir?: (r: R
 }
 
 /** O mesmo id durante toda a vida da tela: tentar de novo não duplica. */
-export const useIdDoLancamento = () => useState(randomUUID)[0];
+export const useIdDoLancamento = () => useState(novoId)[0];
 
 /**
  * Avisos em tempo real das salas visíveis. O evento só diz "mudou"; os dados vêm

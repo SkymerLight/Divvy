@@ -1,4 +1,3 @@
-import { randomUUID } from 'expo-crypto';
 import * as Clipboard from 'expo-clipboard';
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -6,6 +5,7 @@ import { useState } from 'react';
 import { Platform, Share, View } from 'react-native';
 import { api, type Membro, type Papel } from '@/lib/api';
 import { useAcao, useSala } from '@/lib/dados';
+import { novoId } from '@/lib/id';
 import { Aviso, Botao, Campo, Espera, Grupo, Linha, Opcoes, Ponto, Tela, Texto } from '@/ui/base';
 import { confirmar } from '@/ui/confirmar';
 import { PAPEIS, useCores } from '@/ui/tema';
@@ -16,11 +16,12 @@ export default function Pessoas() {
   const c = useCores();
   const consulta = useSala(id);
   const [aberta, setAberta] = useState<string>();
-  const [nova, setNova] = useState({ id: randomUUID(), nome: '' });
+  const [nova, setNova] = useState({ id: novoId(), nome: '' });
   const [convite, setConvite] = useState<{ codigo: string; para: string }>();
+  const [copia, setCopia] = useState('');
   const convidar = useAcao(
-    async (m: Membro | null) => ({ codigo: await api.convidar(id, m?.id ?? null), para: m?.name ?? 'quem vai entrar' }), setConvite);
-  const adicionar = useAcao(() => api.adicionarPessoa(nova.id, id, nova.nome), () => setNova({ id: randomUUID(), nome: '' }));
+    async (m: Membro | null) => ({ codigo: await api.convidar(id, m?.id ?? null), para: m?.name ?? 'quem vai entrar' }), (c) => { setConvite(c); setCopia(''); });
+  const adicionar = useAcao(() => api.adicionarPessoa(nova.id, id, nova.nome), () => setNova({ id: novoId(), nome: '' }));
   const papel = useAcao((v: { m: string; papel: Papel }) => api.mudarPapel(v.m, v.papel));
   const remover = useAcao(async (m: Membro) => { await api.removerPessoa(m.id); return m.id; }, (m) => {
     if (m === consulta.data?.my_member_id) router.dismissTo('/salas');
@@ -31,6 +32,13 @@ export default function Pessoas() {
   const formatado = convite ? `${convite.codigo.slice(0, 5)}-${convite.codigo.slice(5)}` : '';
   const mensagem = `Entre na sala "${s.name}" no Divvy com o código ${formatado}\n${Linking.createURL('sala/entrar', { queryParams: { codigo: convite?.codigo ?? '' } })}`;
 
+  async function enviar() {
+    if (Platform.OS !== 'web') { await Share.share({ message: mensagem }); return; }
+    // Sem HTTPS o navegador bloqueia a cópia; o código na tela é selecionável.
+    const copiou = await Clipboard.setStringAsync(mensagem).catch(() => false);
+    setCopia(copiou ? 'Convite copiado.' : 'O navegador bloqueou a cópia. Selecione o código acima e copie.');
+  }
+
   return (
     <Tela>
       {convite ? (
@@ -38,8 +46,8 @@ export default function Pessoas() {
           <Texto cor={c.suave}>Convite para {convite.para}</Texto>
           <Texto v="titulo" selectable>{formatado}</Texto>
           <Texto v="nota" cor={c.suave}>Vale por 7 dias. Gerar outro invalida este.</Texto>
-          <Botao titulo={Platform.OS === 'web' ? 'Copiar convite' : 'Enviar convite'} icone="share-outline" onPress={() =>
-            void (Platform.OS === 'web' ? Clipboard.setStringAsync(mensagem) : Share.share({ message: mensagem }))} />
+          <Botao titulo={Platform.OS === 'web' ? 'Copiar convite' : 'Enviar convite'} icone="share-outline" onPress={() => void enviar()} />
+          <Aviso texto={copia} />
         </View>
       ) : null}
       <Aviso erro={convidar.error ?? papel.error ?? remover.error} />
